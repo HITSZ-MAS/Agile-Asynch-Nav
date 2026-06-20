@@ -1,0 +1,143 @@
+hydra:
+  searchpath:
+    - file://configs
+headless: false
+sim: ${task.sim}
+total_frames: 9800_000_000
+max_iters: -1
+eval_interval: 3
+save_interval: 24
+seed: 4348
+viewer:
+  resolution: [960, 720]
+  eye: [8, 0., 6.]
+  lookat: [0., 0., 2.]
+wandb:
+  group: ${oc.select:..task.name}
+  run_name: ${oc.select:..task.name,test}-${oc.select:..algo.name,none}
+  job_type: eval
+  project: omnidrones
+  mode: offline
+  run_id:
+  monitor_gym: True
+  tags:
+defaults:
+  - task: Forest
+  - _self_
+drone:
+  model_name: "hummingbird"
+  uav_params:
+    name: hummingbird
+    inertia:
+      xx: 0.007
+      xy: 0.0
+      xz: 0.0
+      yy: 0.007
+      yz: 0.0
+      zz: 0.012
+    mass: 0.716
+    l: 0.34
+    drag_coef: 0.2
+    rotor_configuration:
+      arm_lengths:
+        - 0.17
+        - 0.17
+        - 0.17
+        - 0.17
+      directions:
+        - -1.0
+        - 1.0
+        - -1.0
+        - 1.0
+      force_constants:
+        - 8.54858e-06
+        - 8.54858e-06
+        - 8.54858e-06
+        - 8.54858e-06
+      max_rotation_velocities:
+        - 838
+        - 838
+        - 838
+        - 838
+      moment_constants:
+        - 1.3677728816219314e-07
+        - 1.3677728816219314e-07
+        - 1.3677728816219314e-07
+        - 1.3677728816219314e-07
+      num_rotors: 4
+      rotor_angles:
+        - 0
+        - 1.57079632679
+        - 3.14159265359
+        - -1.57079632679
+sensor:
+  lidar_range: 10.
+  lidar_vfov: [-10, 20.]
+  lidar_vbeams: 24
+  lidar_hres: 0.75
+env:
+  num_envs: 2200
+  max_episode_length: 2100
+  env_spacing: 8.0
+  num_obstacles: 70
+reward:
+  max_velocity: 2.8
+  optimal_velocity: 2.0
+  min_velocity: 1.5
+  static_collision_distance: 0.32
+  velocity_gaussian_scale: 0.6
+  velocity_gaussian_sharpness: 2.0
+  distance_reward_epsilon: 1.0
+  distance_reward_scale: 100.0
+  distance_reward_offset: 15.0
+  max_pitch_roll_deg: 30.0
+  reward_vel_weight: 6.5
+  reward_safety_static_weight: 5.5
+  penalty_height_weight: 8.0
+  penalty_velocity_weight: 0.2
+  penalty_pitch_roll_weight: 0.5
+  goal_horizontal_threshold: 1.0
+  goal_vertical_threshold: 0.6
+  min_altitude: 0.4
+  max_altitude: 3.8
+  collision_penalty: -10500.0
+  goal_bonus: 6000.0
+  altitude_violation_penalty: -3000.0
+
+env_dyn:
+  num_obstacles: 0
+  vel_range: [0.5, 1.5]
+  local_range: [3.0, 3.0, 3.0]
+feature_extractor:
+  dyn_obs_num: 0
+use_amp: false
+algo:
+  name: ppo
+  train_every: 160
+  training_epoch_num: 4
+  num_minibatches: 16
+  entropy_loss_coefficient: 0.06
+  feature_extractor:
+    learning_rate: 1.5e-5
+    dyn_obs_num: 0
+    weight_decay: 1e-4
+  actor:
+    learning_rate: 1.5e-5
+    clip_ratio: 0.1
+    action_limit: [2.2,2.2,0.6,1]
+    weight_decay: 1e-4
+  critic:
+    learning_rate: 8e-5
+    clip_ratio: 0.1
+    weight_decay: 1e-4
+  max_grad_norm: 1.0
+  value_clip_range: 0.2
+  max_adv_norm: 10.0
+  eps: 1e-7
+  init_log_std: -1.0
+eval:
+  enabled: True
+  checkpoint_path: null
+  steps: null
+  record: False
+  record_duration: 30
