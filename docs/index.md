@@ -27,20 +27,17 @@
 
 
   <p style="font-size: 1.2em; color: #b71c1c; font-weight: bold;">
-    🎉 Accepted to IEEE ICRA 2026
+    🎉 Accepted to IEEE ICRA 2026 as an Oral Presentation
   </p>
   
   <a href="https://arxiv.org/abs/2509.13816">
     <img src="https://img.shields.io/badge/Paper-ArXiv-B31B1B?style=for-the-badge&logo=arxiv&logoColor=white" alt="Paper">
   </a>
-  <a href="#">
+  <a href="https://arxiv.org/pdf/2509.13816">
     <img src="https://img.shields.io/badge/Paper-PDF-red?style=for-the-badge&logo=adobeacrobatreader&logoColor=white" alt="PDF">
   </a>
-  <a href="#">
+  <a href="https://github.com/HITSZ-MAS/Agile-Asynch-Nav">
     <img src="https://img.shields.io/badge/Code-GitHub-black?style=for-the-badge&logo=github&logoColor=white" alt="Code">
-  </a>
-  <a href="#">
-    <img src="https://img.shields.io/badge/Video-YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white" alt="Video">
   </a>
 
 </div>
@@ -104,10 +101,11 @@ The policy was deployed **zero-shot** on a custom quadrotor with a Livox Mid-360
 <h3>📝 Citation</h3>
 
 <div style="background-color: #f6f8fa; padding: 16px; border-radius: 6px; font-family: monospace; overflow: auto; font-size: 0.9em; line-height: 1.5; border: 1px solid #d0d7de;">
-<pre style="margin: 0;">@article{li2025agile,
+<pre style="margin: 0;">@inproceedings{li2026agile,
   title={Agile in the Face of Delay: Asynchronous End-to-End Learning for Real-World Aerial Navigation},
   author={Li, Yude and Zhou, Zhexuan and Li, Huizhe and Gong, Youmin and Mei, Jie},
-  journal={arXiv preprint arXiv:2509.13816},
-  year={2025}
+  booktitle={Proceedings of the IEEE International Conference on Robotics and Automation (ICRA)},
+  year={2026},
+  note={Oral presentation; in processing}
 }</pre>
 </div>
